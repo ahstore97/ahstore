@@ -115,7 +115,13 @@ async function sendOrder(){
  const ext=receipt.type==='image/png'?'png':receipt.type==='image/webp'?'webp':'jpg';
  const receiptPath=`${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
  const {error:uploadError}=await db.storage.from('payment-receipts').upload(receiptPath,receipt,{contentType:receipt.type,upsert:false});
- if(uploadError){console.error(uploadError);btn.disabled=false;btn.textContent='تأكيد وإرسال الطلب';showMessage('تعذر رفع صورة الوصل. تحقق من اتصال الإنترنت ثم حاول مجدداً.','error');return}
+ if(uploadError){
+ console.error('Receipt upload error:',uploadError);
+ btn.disabled=false;
+ btn.textContent='تأكيد وإرسال الطلب';
+ showMessage('خطأ رفع الوصل: '+uploadError.message,'error');
+ return;
+}
  const {error}=await db.from('orders').insert({
   customer_name:name,phone:phone,product_name:productSummary,price_iqd:total,
   payment_method:payment,order_items:orderItems,receipt_path:receiptPath

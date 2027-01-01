@@ -111,7 +111,7 @@ async function sendOrder(){
  const btn=document.getElementById('sendOrderBtn');btn.disabled=true;btn.textContent='جارٍ رفع الوصل وإرسال الطلب...';hideMessage();
  const orderItems=cart.map(p=>({name:p.name,quantity:p.qty,unit_price_iqd:p.price,line_total_iqd:p.price*p.qty}));
  const total=cart.reduce((sum,p)=>sum+p.price*p.qty,0);
- const productSummary=cart.map(p=>`${p.name} × ${p.qty}`).join('، ');
+ const productSummary=cart.map(p=>`${p.name} × ${p.qty}`).join('، ').slice(0,200);
  const ext=receipt.type==='image/png'?'png':receipt.type==='image/webp'?'webp':'jpg';
  const receiptPath=`${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
  const {error:uploadError}=await db.storage.from('payment-receipts').upload(receiptPath,receipt,{contentType:receipt.type,upsert:false});

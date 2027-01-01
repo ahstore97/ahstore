@@ -121,7 +121,7 @@ async function sendOrder(){
   payment_method:payment,order_items:orderItems,receipt_path:receiptPath
  }).select('id').single();
  btn.disabled=false;btn.textContent='تأكيد وإرسال الطلب';
- if(error){console.error(error);showMessage('تم رفع الوصل لكن تعذر تسجيل الطلب. تواصل مع المتجر وأعد المحاولة لاحقاً.','error');return}
+ if(error){console.error(error);showMessage('خطأ تسجيل الطلب: '+error.message,'error');return}
  showMessage(`تم استلام طلبك بنجاح. رقم الطلب: #${data.id} — سنتواصل معك بعد مراجعة الطلب.`,'success');
  cart=[];updateCart();document.getElementById('buyerName').value='';document.getElementById('buyerPhone').value='';document.getElementById('receiptFile').value='';
 }

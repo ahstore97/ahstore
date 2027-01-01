@@ -1,103 +1,133 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d12"><title>AHstore | لوحة الإدارة</title>
-<style>
-:root{--bg:#0a0f14;--panel:#111a23;--panel2:#17232e;--line:#293947;--txt:#f3f7fa;--muted:#9eacb8;--green:#a1e63a;--red:#ff7777;--yellow:#f4c95d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
-.layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}.side{background:#0d141c;border-left:1px solid var(--line);padding:24px 16px}.brand{font-size:25px;font-weight:900;margin:0 8px 30px}.brand b{color:var(--green)}.nav button{width:100%;text-align:right;background:none;color:#bdc9d2;border:0;padding:13px 14px;border-radius:11px;margin:3px 0}.nav button.active,.nav button:hover{background:#1d2c37;color:var(--green)}.sidefoot{position:sticky;top:85vh;color:#778793;font-size:11px;padding:20px 8px}.main{padding:28px;max-width:1400px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}.top h1{font-size:25px;margin:0}.muted{color:var(--muted);font-size:12px}
-.btn{border:0;background:var(--green);color:#10170a;font-weight:bold;padding:10px 15px;border-radius:10px}.btn.secondary{background:#243440;color:#e8f0f5;border:1px solid #3a4b59}.btn:disabled{opacity:.6;cursor:wait}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:22px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:24px;margin-top:8px}.green{color:var(--green)}.section{display:none}.section.active{display:block}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.panelhead h2{font-size:18px;margin:0}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select{background:#0a1118;border:1px solid #344655;color:var(--txt);padding:11px;border-radius:9px;min-width:0}.toolbar input{flex:1;min-width:180px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}th,td{text-align:right;padding:13px 10px;border-bottom:1px solid #263541;vertical-align:middle}th{color:#9eadb9;font-weight:normal}td{color:#e2e9ee}.pill{padding:4px 9px;border-radius:20px;background:#263b25;color:#b8f27c;font-size:11px}.empty{text-align:center;color:var(--muted);padding:28px}.statusselect{padding:7px;border-radius:7px;background:#0b1219;color:#fff;border:1px solid #354654;max-width:150px}.notice{padding:12px 14px;background:#282515;border:1px solid #5c5125;color:#f2dda0;border-radius:12px;font-size:12px;margin-top:15px}.hidden{display:none!important}
-.login{min-height:100vh;display:grid;place-items:center;padding:20px}.loginbox{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px}.loginbox h1{margin:0 0 8px}.loginbox input{width:100%;margin:9px 0;background:#091119;border:1px solid #354654;border-radius:10px;color:white;padding:13px}.loginbox label{display:block;color:#bdc9d2;font-size:12px;margin-top:12px}.loginbox .btn{width:100%;margin-top:14px}.message{display:none;margin-top:12px;padding:11px;border-radius:9px;font-size:12px}.message.show{display:block}.message.error{background:#3a2024;color:#ffb7bd}.message.success{background:#1d3521;color:#c5f6a2}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.side{border:0;border-bottom:1px solid var(--line);padding:12px}.brand{margin:0 8px 10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;width:auto}.sidefoot{display:none}.main{padding:18px}.cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.top{align-items:flex-start;flex-direction:column}.cards{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AHstore | لوحة الإدارة</title>
+  <style>
+    :root{--bg:#0b1020;--panel:#151d33;--line:#283451;--text:#f5f7ff;--muted:#aab5ce;--accent:#7c5cff;--green:#21c58e}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1020,#111a31);color:var(--text);font-family:system-ui,Tahoma,Arial}
+    header{padding:22px 16px;text-align:center;border-bottom:1px solid var(--line)}header h1{margin:0}
+    main{max-width:1050px;margin:24px auto;padding:0 14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+    label{display:block;margin:12px 0 6px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0d1528;color:white;font:inherit}
+    button{border:0;border-radius:10px;padding:11px 16px;background:var(--accent);color:white;font:inherit;font-weight:700;cursor:pointer;margin:8px 4px 0 0}
+    button.secondary{background:#35415d}button:disabled{opacity:.6}
+    .hidden{display:none}.muted{color:var(--muted);font-size:14px;line-height:1.7}.error{color:#ff9aa3;white-space:pre-wrap}.ok{color:var(--green)}
+    .table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:11px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{color:#cfc5ff}
+    .status{min-width:130px;padding:8px;border-radius:8px;background:#0d1528;color:white;border:1px solid var(--line)}
+  </style>
 </head>
 <body>
-<div id="login" class="login"><div class="loginbox">
-<div class="brand"><b>AH</b>store</div><h1>لوحة الإدارة</h1><p class="muted">سجّل الدخول بحساب المدير الذي أنشأته في Supabase.</p>
-<label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="admin@example.com">
-<label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="كلمة مرور الحساب">
-<button class="btn" id="loginBtn" onclick="login()">تسجيل الدخول</button>
-<div id="loginMessage" class="message" role="alert"></div>
-<div class="notice">هذه اللوحة تستخدم تسجيل دخول Supabase. لا تشارك كلمة مرور المدير أو مفاتيح Supabase السرية.</div>
-</div></div>
-<div id="app" class="layout hidden">
-<aside class="side"><div class="brand"><b>AH</b>store</div><nav class="nav">
-<button class="active" data-tab="overview" onclick="tab('overview',this)">◈ نظرة عامة</button>
-<button data-tab="orders" onclick="tab('orders',this)">▤ الطلبات</button>
-</nav><div class="sidefoot">AHstore Admin • IQD</div></aside>
-<main class="main">
-<div class="top"><div><h1 id="pageTitle">نظرة عامة</h1><div class="muted">إدارة طلبات متجر AHstore</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" onclick="loadOrders()">تحديث الطلبات</button><button class="btn secondary" onclick="logout()">تسجيل الخروج</button></div></div>
-<section id="overview" class="section active"><div class="cards">
-<div class="stat"><small>إجمالي الطلبات</small><strong id="sOrders">0</strong></div>
-<div class="stat"><small>طلبات جديدة</small><strong id="sNew">0</strong></div>
-<div class="stat"><small>قيد المراجعة</small><strong id="sReview">0</strong></div>
-<div class="stat"><small>تم التسليم</small><strong id="sDelivered">0</strong></div>
-</div><div class="panel"><div class="panelhead"><h2>أحدث الطلبات</h2><button class="btn secondary" onclick="tab('orders',document.querySelector('[data-tab=orders]'))">عرض الطلبات</button></div><div id="recent"></div></div>
-<div class="notice">تأكد يدوياً من السعر والتوفر والدفع قبل تسليم أي منتج. الموقع يسجل الطلب فقط ولا ينفذ خصماً إلكترونياً.</div></section>
-<section id="orders" class="section"><div class="panel"><div class="panelhead"><h2>طلبات الزبائن</h2><span class="muted" id="lastUpdated">—</span></div>
-<div class="toolbar"><input id="oSearch" placeholder="ابحث بالاسم أو الهاتف أو رقم الطلب..." oninput="renderOrders()"><select id="oFilter" onchange="renderOrders()"><option value="all">كل الحالات</option><option value="new">جديد</option><option value="review">قيد المراجعة</option><option value="paid">تم تأكيد الدفع</option><option value="delivered">تم التسليم</option><option value="cancelled">ملغي</option></select></div>
-<div class="tablewrap" id="ordersTable"></div></div></section>
-</main></div>
+<header><h1>AHstore — لوحة الإدارة</h1><p class="muted">إدارة الطلبات</p></header>
+<main>
+  <section class="panel" id="loginPanel">
+    <h2>تسجيل دخول المدير</h2>
+    <form id="loginForm">
+      <label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required>
+      <label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required>
+      <button id="loginBtn" type="submit">تسجيل الدخول</button>
+    </form>
+    <p id="loginMessage" class="muted" aria-live="polite"></p>
+  </section>
+
+  <section class="panel hidden" id="dashboard">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div><h2>الطلبات</h2><p id="whoami" class="muted"></p></div>
+      <div><button id="refreshBtn" class="secondary">تحديث</button><button id="logoutBtn" class="secondary">تسجيل الخروج</button></div>
+    </div>
+    <p id="dashboardMessage" class="muted"></p>
+    <div class="table-wrap">
+      <table><thead><tr><th>رقم</th><th>الزبون</th><th>الهاتف</th><th>الطلب</th><th>الدفع</th><th>الحالة</th><th>تحديث</th></tr></thead>
+      <tbody id="ordersBody"><tr><td colspan="7">لا توجد طلبات بعد.</td></tr></tbody></table>
+    </div>
+  </section>
+</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://lfdyxzmfaokatyahqqrv.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_MI46RL5Fgli80zvjFxwKaA_kR-tt8Tm";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-let orders=[];
-const money=n=>Number(n||0).toLocaleString('en-US')+' د.ع';
-const statusNames={new:'جديد',review:'قيد المراجعة',paid:'تم تأكيد الدفع',delivered:'تم التسليم',cancelled:'ملغي'};
-function showLoginMessage(msg,type='error'){const el=document.getElementById('loginMessage');el.textContent=msg;el.className='message show '+type}
-function clearLoginMessage(){const el=document.getElementById('loginMessage');el.textContent='';el.className='message'}
-async function login(){
- const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
- if(!email||!password){showLoginMessage('أدخل البريد الإلكتروني وكلمة المرور.');return}
- const btn=document.getElementById('loginBtn');btn.disabled=true;btn.textContent='جارٍ تسجيل الدخول...';clearLoginMessage();
- const {error}=await db.auth.signInWithPassword({email,password});
- btn.disabled=false;btn.textContent='تسجيل الدخول';
- if(error){showLoginMessage('تعذر تسجيل الدخول. تحقق من بيانات الحساب وإعدادات صلاحيات المدير.');return}
- await startAdmin();
-}
-async function startAdmin(){
- const {data:{session}}=await db.auth.getSession();
- if(!session){document.getElementById('login').classList.remove('hidden');document.getElementById('app').classList.add('hidden');return}
- document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');
- await loadOrders();
-}
-async function logout(){await db.auth.signOut();orders=[];document.getElementById('app').classList.add('hidden');document.getElementById('login').classList.remove('hidden');document.getElementById('password').value=''}
-function tab(id,btn){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');document.getElementById('pageTitle').textContent=id==='orders'?'الطلبات':'نظرة عامة';if(id==='orders')renderOrders()}
-async function loadOrders(){
- const {data,error}=await db.from('orders').select('id,customer_name,phone,product_name,price_iqd,payment_method,status,created_at,order_items').order('created_at',{ascending:false}).limit(500);
- if(error){alert('تعذر تحميل الطلبات. تأكد من إضافة حساب المدير إلى جدول admin_users في Supabase.');console.error(error);return}
- orders=data||[];renderStats();renderOrders();document.getElementById('lastUpdated').textContent='آخر تحديث: '+new Date().toLocaleString('ar-IQ');
-}
-function renderStats(){
- document.getElementById('sOrders').textContent=orders.length;
- document.getElementById('sNew').textContent=orders.filter(o=>o.status==='new').length;
- document.getElementById('sReview').textContent=orders.filter(o=>o.status==='review').length;
- document.getElementById('sDelivered').textContent=orders.filter(o=>o.status==='delivered').length;
- const recent=orders.slice(0,5);
- document.getElementById('recent').innerHTML=recent.length?'<table><tr><th>رقم الطلب</th><th>الزبون</th><th>المجموع</th><th>الحالة</th></tr>'+recent.map(o=>`<tr><td>#${o.id}</td><td>${esc(o.customer_name)}</td><td>${money(o.price_iqd)}</td><td>${statusNames[o.status]||esc(o.status)}</td></tr>`).join('')+'</table>':'<div class="empty">لا توجد طلبات حتى الآن.</div>';
-}
-function renderOrders(){
- const q=(document.getElementById('oSearch')?.value||'').toLowerCase(),f=document.getElementById('oFilter')?.value||'all';
- const list=orders.filter(o=>(String(o.id).includes(q)||String(o.customer_name||'').toLowerCase().includes(q)||String(o.phone||'').toLowerCase().includes(q))&&(f==='all'||o.status===f));
- document.getElementById('ordersTable').innerHTML=list.length?'<table><tr><th>رقم</th><th>التاريخ</th><th>الزبون</th><th>الهاتف</th><th>المنتجات</th><th>المجموع</th><th>الدفع</th><th>الحالة</th></tr>'+list.map(o=>{
- const date=o.created_at?new Date(o.created_at).toLocaleString('ar-IQ'):'—';
- const items=Array.isArray(o.order_items)&&o.order_items.length?o.order_items.map(i=>`${esc(i.name)} × ${Number(i.quantity)||1}`).join('<br>'):esc(o.product_name||'');
- return `<tr><td>#${o.id}</td><td>${date}</td><td>${esc(o.customer_name)}</td><td><a href="tel:${encodeURIComponent(o.phone||'')}" style="color:#a1e63a">${esc(o.phone)}</a></td><td>${items}</td><td>${money(o.price_iqd)}</td><td>${esc(o.payment_method)}</td><td><select class="statusselect" onchange="setStatus(${o.id},this.value)">${Object.entries(statusNames).map(([v,n])=>`<option value="${v}" ${o.status===v?'selected':''}>${n}</option>`).join('')}</select></td></tr>`;
- }).join('')+'</table>':'<div class="empty">لا توجد طلبات مطابقة.</div>';
-}
-async function setStatus(id,status){
- const {error}=await db.from('orders').update({status}).eq('id',id);
- if(error){alert('لم يتم تحديث حالة الطلب. تحقق من صلاحيات المدير.');console.error(error);return}
- const order=orders.find(o=>o.id===id);if(order)order.status=status;renderStats();renderOrders();
-}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-db.auth.onAuthStateChange((_event,session)=>{if(!session){document.getElementById('app').classList.add('hidden');document.getElementById('login').classList.remove('hidden')}});
-startAdmin();
+(() => {
+  const SUPABASE_URL = "https://lfdyxzmfaokatyahqqrv.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_MI46RL5Fgli80zvjFxwKaA_kR-tt8Tm";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const $ = id => document.getElementById(id);
+  const loginPanel = $("loginPanel"), dashboard = $("dashboard");
+
+  function showLogin(message, isError=true) {
+    loginPanel.classList.remove("hidden"); dashboard.classList.add("hidden");
+    $("loginMessage").textContent = message || "";
+    $("loginMessage").className = isError ? "error" : "ok";
+  }
+  function showDashboard(user) {
+    loginPanel.classList.add("hidden"); dashboard.classList.remove("hidden");
+    $("whoami").textContent = "تم تسجيل الدخول: " + (user.email || user.id);
+  }
+  async function verifyAdmin(user) {
+    const { data, error } = await db.from("admin_users").select("user_id").eq("user_id", user.id).maybeSingle();
+    if (error) throw new Error("تم تسجيل الدخول لكن تعذر التحقق من صلاحية المدير: " + error.message +
+      "\nافحص سياسة SELECT على public.admin_users.");
+    if (!data) throw new Error("الحساب مسجل، لكنه غير موجود في جدول admin_users.");
+    return true;
+  }
+  function safe(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  async function loadOrders() {
+    $("dashboardMessage").textContent = "جارٍ تحميل الطلبات...";
+    const { data, error } = await db.from("orders").select("*").order("created_at", {ascending:false});
+    if (error) {
+      $("dashboardMessage").textContent = "تعذر تحميل الطلبات: " + error.message +
+        "\nتأكد من سياسة SELECT للمدير على جدول orders.";
+      $("dashboardMessage").className = "error"; return;
+    }
+    $("dashboardMessage").textContent = "عدد الطلبات: " + data.length;
+    $("dashboardMessage").className = "ok";
+    const body = $("ordersBody"); body.innerHTML = "";
+    if (!data.length) { body.innerHTML = '<tr><td colspan="7">لا توجد طلبات بعد.</td></tr>'; return; }
+    data.forEach(order => {
+      const tr = document.createElement("tr");
+      const items = Array.isArray(order.order_items) ? order.order_items.map(x => {
+        if (typeof x === "string") return x;
+        return [x.product_name || x.name || "", x.details || "", x.price_iqd ? (x.price_iqd + " د.ع") : ""].filter(Boolean).join(" — ");
+      }).join("<br>") : safe(order.order_items || order.product_name || order.product || "");
+      tr.innerHTML = `<td>${safe(order.id)}</td><td>${safe(order.customer_name || order.name)}</td>
+        <td>${safe(order.phone || order.customer_phone)}</td><td>${items}</td>
+        <td>${safe(order.payment_method)}</td>
+        <td><select class="status" data-status-id="${safe(order.id)}">
+          ${["جديد","قيد المعالجة","مكتمل","ملغي"].map(s => `<option ${order.status===s?"selected":""}>${s}</option>`).join("")}
+        </select></td><td><button data-save-id="${safe(order.id)}">حفظ الحالة</button></td>`;
+      body.appendChild(tr);
+    });
+    body.querySelectorAll("button[data-save-id]").forEach(btn => btn.addEventListener("click", async () => {
+      const id = btn.getAttribute("data-save-id");
+      const status = body.querySelector(`select[data-status-id="${CSS.escape(id)}"]`).value;
+      const { error } = await db.from("orders").update({status}).eq("id", id);
+      if (error) alert("تعذر تحديث الحالة: " + error.message);
+      else { alert("تم تحديث الحالة"); loadOrders(); }
+    }));
+  }
+  $("loginForm").addEventListener("submit", async e => {
+    e.preventDefault(); $("loginBtn").disabled = true; $("loginMessage").textContent = "جارٍ التحقق...";
+    try {
+      const email = $("email").value.trim(), password = $("password").value;
+      const { data, error } = await db.auth.signInWithPassword({email, password});
+      if (error) throw new Error("فشل تسجيل الدخول: " + error.message);
+      if (!data.user) throw new Error("لم يرجع Supabase بيانات المستخدم.");
+      await verifyAdmin(data.user);
+      showDashboard(data.user); await loadOrders();
+    } catch (err) {
+      await db.auth.signOut();
+      showLogin(err.message || String(err));
+    } finally { $("loginBtn").disabled = false; }
+  });
+  $("refreshBtn").addEventListener("click", loadOrders);
+  $("logoutBtn").addEventListener("click", async () => { await db.auth.signOut(); showLogin("تم تسجيل الخروج.", false); });
+  (async () => {
+    const { data, error } = await db.auth.getUser();
+    if (!error && data.user) {
+      try { await verifyAdmin(data.user); showDashboard(data.user); await loadOrders(); }
+      catch (e) { await db.auth.signOut(); showLogin(e.message); }
+    }
+  })();
+})();
 </script>
 </body>
 </html>
